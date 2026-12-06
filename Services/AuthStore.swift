@@ -4,7 +4,7 @@ import Combine
 
 enum Keychain {
     private static let service = "com.naniia.app.admin"
-    private static let account = "5Y527AGR628r"
+    private static let account = "f8c59f9c731a793dd05f754655d818447f9b5b4937ae065f"
 
     static func save(_ value: String) {
         let base: [String: Any] = [
