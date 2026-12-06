@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @EnvironmentObject private var auth: AuthStore
+
     var body: some View {
         NavigationStack {
             List {
@@ -27,14 +29,20 @@ struct SettingsView: View {
 
                 Section("Aplicación") {
                     LabeledContent("Versión", value: "0.1.0")
-                    LabeledContent("Modo", value: "Desarrollo")
-                    LabeledContent("Memoria", value: "Local en este iPhone")
+                    LabeledContent("Modo", value: "Administrador")
+                    LabeledContent("Memoria", value: "En tu servidor")
                 }
+                .listRowBackground(Color.naniPanel)
 
                 Section("Próximamente") {
-                    Label("Conexión segura con Contabo", systemImage: "server.rack")
-                    Label("Sincronización de recuerdos", systemImage: "arrow.triangle.2.circlepath")
                     Label("Entrenamiento del modelo propio", systemImage: "graduationcap")
+                }
+                .listRowBackground(Color.naniPanel)
+
+                Section {
+                    Button("Cerrar sesión de administrador", role: .destructive) {
+                        auth.lock()
+                    }
                 }
                 .listRowBackground(Color.naniPanel)
             }
