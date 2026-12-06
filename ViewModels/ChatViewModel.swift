@@ -72,7 +72,8 @@ final class ChatViewModel: ObservableObject {
                 replyText = "Archivo guardado en tu servidor."
             } else {
                 do {
-                    replyText = try await NANIAPI.shared.chat(text)
+                    let name = UserDefaults.standard.string(forKey: "userName") ?? ""
+                    replyText = try await NANIAPI.shared.chat(text, name: name)
                 } catch {
                     replyText = "No pude conectar con el servidor. Revisa tu conexión."
                 }
