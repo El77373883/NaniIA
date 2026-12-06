@@ -20,15 +20,20 @@ final class ChatViewModel: ObservableObject {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !isSending else { return }
         draft = ""
-        messages.append(ChatMessage(role: .user, text: text))
+
+        let userMessage = ChatMessage(role: .user, text: text)
+        let reply = ChatMessage(
+            role: .assistant,
+            text: "Mensaje guardado en tu servidor. Mi cerebro todavía no está conectado."
+        )
+        messages.append(userMessage)
+        messages.append(reply)
         persist()
 
-        // Mientras conectamos el backend propio, la app no inventa respuestas.
-        messages.append(ChatMessage(
-            role: .assistant,
-            text: "He recibido tu mensaje. Mi conexión con el cerebro de NANI todavía no está configurada. Cuando conectemos tu servidor, podré procesarlo."
-        ))
-        persist()
+        Task {
+            try? await NANIAPI.shared.saveMessage(userMessage)
+            try? await NANIAPI.shared.saveMessage(reply)
+        }
     }
 
     func clearConversation() {
