@@ -30,23 +30,33 @@ struct TeachView: View {
                             .foregroundStyle(.orange)
                     }
                 }
+                .listRowBackground(Color.naniPanel)
 
                 Section {
                     Button {
                         memory.addMemory()
                         focused = nil
                     } label: {
-                        Label("Guardar en la memoria", systemImage: "brain")
+                        Label("Guardar en la memoria", systemImage: "checkmark.circle.fill")
                             .frame(maxWidth: .infinity)
                     }
                     .disabled(!auth.isAdmin ||
                               memory.title.trimmingCharacters(in: .whitespaces).isEmpty ||
                               memory.detail.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
+                .listRowBackground(Color.naniPanel)
             }
             .scrollContentBackground(.hidden)
+            .scrollDismissesKeyboard(.interactively)
             .background(Color.naniBackground)
             .navigationTitle("Enseñar a NANI")
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Listo") { focused = nil }
+                        .fontWeight(.semibold)
+                }
+            }
         }
     }
 }
