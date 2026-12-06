@@ -22,16 +22,22 @@ final class ChatViewModel: ObservableObject {
         draft = ""
 
         let userMessage = ChatMessage(role: .user, text: text)
-        let reply = ChatMessage(
-            role: .assistant,
-            text: "Mensaje guardado en tu servidor. Mi cerebro todavía no está conectado."
-        )
         messages.append(userMessage)
-        messages.append(reply)
         persist()
+        isSending = true
 
         Task {
             try? await NANIAPI.shared.saveMessage(userMessage)
+            let replyText: String
+            do {
+                replyText = try await NANIAPI.shared.chat(text)
+            } catch {
+                replyText = "No pude conectar con el servidor. Revisa tu conexión."
+            }
+            let reply = ChatMessage(role: .assistant, text: replyText)
+            messages.append(reply)
+            persist()
+            isSending = false
             try? await NANIAPI.shared.saveMessage(reply)
         }
     }
