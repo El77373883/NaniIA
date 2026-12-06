@@ -4,21 +4,29 @@ struct RootView: View {
     var body: some View {
         TabView {
             ChatView()
-                .tabItem { Label("Chat", systemImage: "bubble.left.and.bubble.right") }
+                .tabItem { Label("Chat", systemImage: "message") }
             MemoryView()
                 .tabItem { Label("Memoria", systemImage: "brain.head.profile") }
             TeachView()
-                .tabItem { Label("Enseñar", systemImage: "plus.circle") }
+                .tabItem { Label("Enseñar", systemImage: "graduationcap") }
             SettingsView()
-                .tabItem { Label("Ajustes", systemImage: "slider.horizontal.3") }
+                .tabItem { Label("Ajustes", systemImage: "gearshape") }
         }
         .tint(Color.naniAccent)
-        .background(Color.naniBackground)
     }
 }
 
 extension Color {
-    static let naniBackground = Color(red: 0.035, green: 0.035, blue: 0.045)
-    static let naniPanel = Color(red: 0.085, green: 0.085, blue: 0.105)
-    static let naniAccent = Color(red: 0.66, green: 0.48, blue: 1.0)
+    static let naniBackground = Color.white
+    static let naniPanel = Color(red: 0.945, green: 0.949, blue: 0.965)
+    static let naniAccent = Color(red: 0.36, green: 0.28, blue: 0.90)
+    static let naniBorder = Color.black.opacity(0.07)
+}
+
+struct PressableStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.9 : 1)
+            .animation(.spring(response: 0.25, dampingFraction: 0.6), value: configuration.isPressed)
+    }
 }
