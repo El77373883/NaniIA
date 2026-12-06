@@ -42,6 +42,7 @@ struct MemoryView: View {
             }
             .background(Color.naniBackground)
             .navigationTitle("Memoria")
+            .task { await memory.refresh() }
         }
     }
 }
