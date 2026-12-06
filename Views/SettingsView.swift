@@ -2,6 +2,8 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var auth: AuthStore
+    @EnvironmentObject private var memory: MemoryViewModel
+    @State private var showLogin = false
 
     var body: some View {
         NavigationStack {
@@ -29,7 +31,7 @@ struct SettingsView: View {
 
                 Section("Aplicación") {
                     LabeledContent("Versión", value: "0.1.0")
-                    LabeledContent("Modo", value: "Administrador")
+                    LabeledContent("Modo", value: auth.isAdmin ? "Administrador" : "Usuario")
                     LabeledContent("Memoria", value: "En tu servidor")
                 }
                 .listRowBackground(Color.naniPanel)
@@ -40,8 +42,13 @@ struct SettingsView: View {
                 .listRowBackground(Color.naniPanel)
 
                 Section {
-                    Button("Cerrar sesión de administrador", role: .destructive) {
-                        auth.lock()
+                    if auth.isAdmin {
+                        Button("Cerrar sesión de administrador", role: .destructive) {
+                            auth.lock()
+                            memory.reset()
+                        }
+                    } else {
+                        Button("Entrar como administrador") { showLogin = true }
                     }
                 }
                 .listRowBackground(Color.naniPanel)
@@ -49,6 +56,11 @@ struct SettingsView: View {
             .scrollContentBackground(.hidden)
             .background(Color.naniBackground)
             .navigationTitle("Ajustes")
+            .sheet(isPresented: $showLogin, onDismiss: {
+                Task { await memory.refresh() }
+            }) {
+                AdminLoginView()
+            }
         }
     }
 }
