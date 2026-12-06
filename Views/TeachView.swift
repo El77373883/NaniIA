@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TeachView: View {
     @EnvironmentObject private var memory: MemoryViewModel
+    @EnvironmentObject private var auth: AuthStore
     @FocusState private var focused: Field?
 
     private enum Field {
@@ -13,16 +14,21 @@ struct TeachView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Ej. Mi proyecto se llama Hypernode", text: $memory.title)
+                    TextField("Lo que van a escribir. Ej. hola como estas", text: $memory.title)
                         .focused($focused, equals: .title)
-                    TextField("Explica el dato que quieres que NANI recuerde",
+                    TextField("Lo que NANI debe contestar",
                               text: $memory.detail, axis: .vertical)
                         .lineLimit(3...7)
                         .focused($focused, equals: .detail)
                 } header: {
                     Text("Nueva enseñanza")
                 } footer: {
-                    Text("Esta versión guarda tus enseñanzas localmente en el iPhone. Después sincronizaremos la memoria con tu servidor.")
+                    if auth.isAdmin {
+                        Text("Se guarda en tu servidor. NANI busca por el primer campo y contesta con el segundo.")
+                    } else {
+                        Text("Entra como administrador en Ajustes para guardar en tu servidor.")
+                            .foregroundStyle(.orange)
+                    }
                 }
 
                 Section {
@@ -33,7 +39,8 @@ struct TeachView: View {
                         Label("Guardar en la memoria", systemImage: "brain")
                             .frame(maxWidth: .infinity)
                     }
-                    .disabled(memory.title.trimmingCharacters(in: .whitespaces).isEmpty ||
+                    .disabled(!auth.isAdmin ||
+                              memory.title.trimmingCharacters(in: .whitespaces).isEmpty ||
                               memory.detail.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
