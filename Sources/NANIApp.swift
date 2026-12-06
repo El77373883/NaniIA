@@ -11,7 +11,7 @@ struct NANIApp: App {
                 .environmentObject(chat)
                 .environmentObject(memory)
                 .environmentObject(AuthStore.shared)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(.light)
         }
     }
 }
