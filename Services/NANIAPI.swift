@@ -2,8 +2,12 @@ import Foundation
 
 enum NANIConfig {
     static let baseURL = URL(string: "https://naniia.duckdns.org")!
-    static let userToken = "727ywuwu726uX727ywuwu61"
+    // Pega aqui tu USERCLAVE nueva (de /root/nani-claves.txt). Repo en privado.
+    static let userToken = "b87aa721f8f4854b04423085a7196af4195b5991739664c6"
 }
+
+private struct ChatRequest: Encodable { let text: String }
+private struct ChatResponse: Decodable { let reply: String }
 
 struct NANIAPI {
     static let shared = NANIAPI()
@@ -58,6 +62,12 @@ struct NANIAPI {
 
     func deleteMemory(id: UUID) async throws {
         _ = try await run("v1/memories/\(id.uuidString)", method: "DELETE")
+    }
+
+    func chat(_ text: String) async throws -> String {
+        let body = try encoder.encode(ChatRequest(text: text))
+        let data = try await run("v1/chat", method: "POST", body: body)
+        return try decoder.decode(ChatResponse.self, from: data).reply
     }
 
     func saveMessage(_ message: ChatMessage) async throws {
