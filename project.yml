@@ -1,4 +1,3 @@
-
 name: NANI
 
 options:
@@ -10,12 +9,11 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    TARGETED_DEVICE_FAMILY: "1"
     IPHONEOS_DEPLOYMENT_TARGET: "16.0"
     PRODUCT_BUNDLE_IDENTIFIER: com.naniia.app
     PRODUCT_NAME: NANI
-    INFOPLIST_KEY_CFBundleDisplayName: "NANI IA"
-    INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
     GENERATE_INFOPLIST_FILE: YES
 
 targets:
@@ -30,4 +28,10 @@ targets:
       - path: Views
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_KEY_CFBundleDisplayName: "NANI IA"
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.utilities"
