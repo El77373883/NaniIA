@@ -3,7 +3,7 @@ import Foundation
 enum NANIConfig {
     static let baseURL = URL(string: "https://naniia.duckdns.org")!
     // Pega aqui tu USERCLAVE nueva (de /root/nani-claves.txt). Repo en privado.
-    static let userToken = "PEGA_AQUI_TU_USERCLAVE_NUEVA"
+    static let userToken = "b87aa721f8f4854b04423085a7196af4195b5991739664c6"
 }
 
 private struct ChatRequest: Encodable { let text: String }
