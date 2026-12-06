@@ -1,9 +1,12 @@
+
 name: NANI
+
 options:
   bundleIdPrefix: com.naniia
   deploymentTarget:
     iOS: "16.0"
   createIntermediateGroups: true
+
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -13,17 +16,18 @@ settings:
     PRODUCT_NAME: NANI
     INFOPLIST_KEY_CFBundleDisplayName: "NANI IA"
     INFOPLIST_KEY_UIUserInterfaceStyle: Dark
-    INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsArbitraryLoads: NO
+    GENERATE_INFOPLIST_FILE: YES
+
 targets:
   NANI:
     type: application
     platform: iOS
     sources:
       - path: Sources
+      - path: Models
+      - path: Services
+      - path: ViewModels
+      - path: Views
     settings:
       base:
-        GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.utilities"
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-    scheme:
-      gatherCoverageData: false
