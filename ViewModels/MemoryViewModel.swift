@@ -12,8 +12,9 @@ final class MemoryViewModel: ObservableObject {
         Task { await refresh() }
     }
 
-    /// Baja los recuerdos del servidor y sube los que aún no estén allá.
+    /// Solo el administrador sincroniza: baja los recuerdos y sube los pendientes.
     func refresh() async {
+        guard AuthStore.shared.isAdmin else { return }
         do {
             let remote = try await NANIAPI.shared.fetchMemories()
             let remoteIDs = Set(remote.map { $0.id })
@@ -26,6 +27,12 @@ final class MemoryViewModel: ObservableObject {
         } catch {
             // Sin conexión: queda en el iPhone y se sube la próxima vez.
         }
+    }
+
+    /// Al cerrar sesión de administrador, se limpia la copia local.
+    func reset() {
+        items = []
+        persist()
     }
 
     func addMemory() {
