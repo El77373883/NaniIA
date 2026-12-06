@@ -46,6 +46,36 @@ final class MemoryViewModel: ObservableObject {
         Task { await refresh() }
     }
 
+    /// Crea o edita una enseñanza directo en el servidor. Devuelve false si no se pudo guardar.
+    func save(existing: MemoryItem?, title: String, detail: String) async -> Bool {
+        let cleanTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanDetail = detail.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !cleanTitle.isEmpty, !cleanDetail.isEmpty else { return false }
+
+        var item = existing ?? MemoryItem(title: cleanTitle, detail: cleanDetail)
+        item.title = cleanTitle
+        item.detail = cleanDetail
+
+        do {
+            try await NANIAPI.shared.addMemory(item)
+        } catch {
+            return false
+        }
+        if let index = items.firstIndex(where: { $0.id == item.id }) {
+            items[index] = item
+        } else {
+            items.insert(item, at: 0)
+        }
+        persist()
+        return true
+    }
+
+    func delete(_ item: MemoryItem) {
+        items.removeAll { $0.id == item.id }
+        persist()
+        Task { try? await NANIAPI.shared.deleteMemory(id: item.id) }
+    }
+
     func delete(at offsets: IndexSet) {
         var removed: [MemoryItem] = []
         for index in offsets.sorted(by: >) {
