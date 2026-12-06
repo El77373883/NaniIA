@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @EnvironmentObject private var auth: AuthStore
     @EnvironmentObject private var memory: MemoryViewModel
+    @AppStorage("userName") private var userName = ""
     @State private var showLogin = false
 
     var body: some View {
@@ -29,6 +30,16 @@ struct SettingsView: View {
                     .listRowBackground(Color.naniPanel)
                 }
 
+                Section {
+                    TextField("Tu nombre", text: $userName)
+                        .textInputAutocapitalization(.words)
+                } header: {
+                    Text("Perfil")
+                } footer: {
+                    Text("NANI usa este nombre cuando una respuesta tiene {nombre}.")
+                }
+                .listRowBackground(Color.naniPanel)
+
                 Section("Aplicación") {
                     LabeledContent("Versión", value: "0.1.0")
                     LabeledContent("Modo", value: auth.isAdmin ? "Administrador" : "Usuario")
@@ -54,6 +65,7 @@ struct SettingsView: View {
                 .listRowBackground(Color.naniPanel)
             }
             .scrollContentBackground(.hidden)
+            .scrollDismissesKeyboard(.interactively)
             .background(Color.naniBackground)
             .navigationTitle("Ajustes")
             .sheet(isPresented: $showLogin, onDismiss: {
