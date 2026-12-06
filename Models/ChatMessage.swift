@@ -10,12 +10,14 @@ struct ChatMessage: Identifiable, Codable, Equatable {
     let role: Role
     var text: String
     let createdAt: Date
+    var attachmentName: String?
 
-    init(role: Role, text: String, createdAt: Date = .now) {
+    init(role: Role, text: String, createdAt: Date = .now, attachmentName: String? = nil) {
         self.id = UUID()
         self.role = role
         self.text = text
         self.createdAt = createdAt
+        self.attachmentName = attachmentName
     }
 }
 
