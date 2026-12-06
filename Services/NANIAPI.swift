@@ -3,7 +3,7 @@ import Foundation
 enum NANIConfig {
     static let baseURL = URL(string: "https://naniia.duckdns.org")!
     // Pega aqui tu USERCLAVE nueva (de /root/nani-claves.txt). Repo en privado.
-    static let userToken = "b87aa721f8f4854b04423085a7196af4195b5991739664c6"
+    static let userToken = "PEGA_AQUI_TU_USERCLAVE_NUEVA"
 }
 
 private struct ChatRequest: Encodable { let text: String }
@@ -72,5 +72,22 @@ struct NANIAPI {
 
     func saveMessage(_ message: ChatMessage) async throws {
         _ = try await run("v1/messages", method: "POST", body: try encoder.encode(message))
+    }
+
+    func upload(data: Data, filename: String) async throws {
+        let bearer = Keychain.load() ?? NANIConfig.userToken
+        var request = URLRequest(url: NANIConfig.baseURL.appendingPathComponent("v1/upload"))
+        request.httpMethod = "POST"
+        request.timeoutInterval = 180
+        request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization")
+        request.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
+        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "._-"))
+        let safeName = filename.addingPercentEncoding(withAllowedCharacters: allowed) ?? "archivo"
+        request.setValue(safeName, forHTTPHeaderField: "X-Filename")
+        let (_, response) = try await URLSession.shared.upload(for: request, from: data)
+        guard let http = response as? HTTPURLResponse,
+              (200..<300).contains(http.statusCode) else {
+            throw URLError(.badServerResponse)
+        }
     }
 }
