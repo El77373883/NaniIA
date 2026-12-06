@@ -2,7 +2,7 @@ import Foundation
 
 enum NANIConfig {
     static let baseURL = URL(string: "https://naniia.duckdns.org")!
-    static let token = "6eue7282837wyywy728ywu2672"
+    static let userToken = "727ywuwu726uX727ywuwu61"
 }
 
 struct NANIAPI {
@@ -20,11 +20,12 @@ struct NANIAPI {
         return d
     }()
 
-    private func run(_ path: String, method: String, body: Data? = nil) async throws -> Data {
+    private func run(_ path: String, method: String, body: Data? = nil, token: String? = nil) async throws -> Data {
+        let bearer = token ?? Keychain.load() ?? NANIConfig.userToken
         var request = URLRequest(url: NANIConfig.baseURL.appendingPathComponent(path))
         request.httpMethod = method
         request.timeoutInterval = 20
-        request.setValue("Bearer \(NANIConfig.token)", forHTTPHeaderField: "Authorization")
+        request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization")
         if let body = body {
             request.httpBody = body
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -35,6 +36,15 @@ struct NANIAPI {
             throw URLError(.badServerResponse)
         }
         return data
+    }
+
+    func verifyAdmin(token: String) async -> Bool {
+        do {
+            _ = try await run("v1/memories", method: "GET", token: token)
+            return true
+        } catch {
+            return false
+        }
     }
 
     func fetchMemories() async throws -> [MemoryItem] {
